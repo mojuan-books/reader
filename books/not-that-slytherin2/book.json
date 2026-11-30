@@ -248,7 +248,8 @@
     {
       "before": "ch05",
       "kind": "part",
-      "title": "第二部"
+      "title": "第二部",
+      "cover": "partcover-ch05.jpg"
     },
     {
       "before": "ch07",
