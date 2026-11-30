@@ -238,5 +238,12 @@
       "publishDate": "2026-12-15",
       "file": "ch32.json"
     }
+  ],
+  "dividers": [
+    {
+      "before": "ch07",
+      "kind": "label",
+      "title": "二年級"
+    }
   ]
 }
