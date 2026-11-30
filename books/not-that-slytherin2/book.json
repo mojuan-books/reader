@@ -241,11 +241,6 @@
   ],
   "dividers": [
     {
-      "before": "ch04",
-      "kind": "label",
-      "title": "第一年"
-    },
-    {
       "before": "ch07",
       "kind": "label",
       "title": "二年級"
