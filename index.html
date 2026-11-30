@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body data-theme="parchment" data-font-size="md" data-view="library">
-  <a class="skip-link" href="#view-library">跳至內容</a>
+  <a class="skip-link" href="#/">返回書庫</a>
 
   <header class="topbar" role="banner">
     <button type="button" class="brand" id="btn-library" title="回到書庫">
@@ -75,6 +75,17 @@
       </div>
     </section>
 
+    <!-- 兩部以上才顯示：左右滑動選擇分部，各部章節目錄分開 -->
+    <section class="home-parts" id="home-parts" aria-labelledby="parts-heading" hidden>
+      <h2 class="home-parts-title" id="parts-heading">選擇分部</h2>
+      <div class="parts-carousel">
+        <button type="button" class="parts-arrow parts-arrow-prev" id="parts-prev" aria-label="上一部">‹</button>
+        <div class="parts-track" id="parts-track" tabindex="0" aria-label="分部（可左右滑動）"></div>
+        <button type="button" class="parts-arrow parts-arrow-next" id="parts-next" aria-label="下一部">›</button>
+      </div>
+      <div class="parts-dots" id="parts-dots"></div>
+    </section>
+
     <section class="home-synopsis" aria-labelledby="synopsis-heading">
       <h2 id="synopsis-heading">作品簡介</h2>
       <div class="home-synopsis-body" id="home-synopsis"></div>
@@ -85,7 +96,7 @@
   <!-- ② 章節目錄總覽 -->
   <main class="view toc-page" id="view-toc" aria-label="章節目錄" hidden>
     <header class="toc-page-header">
-      <p class="toc-page-kicker">章節目錄</p>
+      <p class="toc-page-kicker" id="toc-page-kicker">章節目錄</p>
       <h1 class="toc-page-title" id="toc-page-title">咒名未熄</h1>
       <p class="toc-meta" id="toc-meta"></p>
     </header>

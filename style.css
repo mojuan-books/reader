@@ -587,6 +587,193 @@ body {
   letter-spacing: 0.04em;
 }
 
+/* ---------- 分部卡片（作品首頁，兩部以上才出現；可左右滑動） ---------- */
+.home-parts {
+  margin-top: 1.25rem;
+}
+.home-parts[hidden] {
+  display: none;
+}
+.home-parts-title {
+  margin: 0 0 0.7rem;
+  padding: 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.05em;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.parts-carousel {
+  position: relative;
+}
+.parts-track {
+  position: relative;
+  display: flex;
+  gap: 0.9rem;
+  padding: 0.4rem 0.15rem 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 0.15rem; /* 第一張卡片吸附時 scrollLeft 為 0 */
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.parts-track::-webkit-scrollbar {
+  display: none;
+}
+.parts-track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+.part-card {
+  flex: 0 0 min(86%, 24rem);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-height: 10.5rem;
+  padding: 1.35rem 1.3rem 1.15rem;
+  text-align: left;
+  appearance: none;
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--paper-sheen), var(--surface);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 2px);
+  box-shadow: var(--shadow-soft);
+  transition: background var(--transition), border-color var(--transition);
+}
+.part-card:hover,
+.part-card:focus-visible {
+  background: var(--accent-glow);
+  border-color: var(--accent);
+  outline: none;
+}
+.part-card-cover {
+  display: block;
+  width: min(100%, 11rem);
+  margin: 0 auto 0.7rem;
+}
+.part-card-cover[hidden] {
+  display: none;
+}
+.part-card-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 22px rgba(20, 14, 10, 0.18);
+  background: var(--bg-deep);
+}
+[data-theme="ink"] .part-card-cover img {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+.part-card-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+/* 部名與「第N部」同色同大（只留間距） */
+.part-card-name {
+  margin-left: 0.5em;
+  font-size: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+.part-card-count {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.part-card-first {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.part-card-go {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.parts-arrow {
+  position: absolute;
+  top: calc(50% - 0.6rem);
+  transform: translateY(-50%);
+  z-index: 1;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0 0 0.15rem;
+  appearance: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  box-shadow: var(--shadow-soft);
+  transition: opacity var(--transition), border-color var(--transition);
+}
+.parts-arrow-prev {
+  left: -0.7rem;
+}
+.parts-arrow-next {
+  right: -0.7rem;
+}
+.parts-arrow:hover:not(:disabled),
+.parts-arrow:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+.parts-arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+/* 觸控裝置直接用手指滑，不顯示箭頭 */
+@media (hover: none) {
+  .parts-arrow {
+    display: none;
+  }
+}
+.parts-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.parts-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  padding: 0;
+  appearance: none;
+  cursor: pointer;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: transparent;
+  transition: background var(--transition), transform var(--transition);
+}
+.parts-dot.is-active {
+  background: var(--accent);
+  transform: scale(1.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .parts-track {
+    scroll-behavior: auto;
+  }
+}
+
 /* ---------- 章節目錄總覽 ---------- */
 .toc-page-header {
   text-align: center;
@@ -661,6 +848,25 @@ body {
   font-size: 1.05em;
   letter-spacing: 0.06em;
   line-height: 1.4;
+}
+/* 部名（只有書裡有兩個以上的部時才出現） */
+.toc-part {
+  margin: 1rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+/* 卷標（book.json 的 dividers，kind = label）：插在某一章前面的標題列 */
+.toc-label {
+  margin: 1.1rem 0 0;
+  padding: 0.35rem 0 0.35rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
 }
 .toc-item-date {
   display: block;
