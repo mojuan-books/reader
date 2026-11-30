@@ -1,0 +1,241 @@
+{
+  "id": "not-that-slytherin2",
+  "title": "这蛇院画风不对",
+  "subtitle": "重生蛇院才发现，教父才是纯血圈顶级玩家。",
+  "author": "溏心水波蛋",
+  "tags": [
+    "哈利波特同人",
+    "战后重生",
+    "轻松正剧",
+    "魂器清理",
+    "纯血权谋"
+  ],
+  "synopsis": "分院帽：既然你去过格兰芬多了，总该体验一下斯莱特林的风景。\n\n战后重生的哈利本以为蛇院会是龙潭虎穴，结果一进去才发现——上一世根本是某小屁孩在搞事啊！\n\n没有无脑内斗，只有喝着果汁清理魂器的惬意日常；当教父西里斯正式接掌布莱克家，全魔法界连同食死徒都得排队看他脸色！",
+  "cover": "cover.jpg",
+  "chapters": [
+    {
+      "id": "ch01",
+      "order": 1,
+      "title": "帽子，你绝对是故意的",
+      "publishDate": "2026-11-15",
+      "file": "ch01.json"
+    },
+    {
+      "id": "ch02",
+      "order": 2,
+      "title": "蛇院在搞什么精神文明建设？",
+      "publishDate": "2026-11-16",
+      "file": "ch02.json"
+    },
+    {
+      "id": "ch03",
+      "order": 3,
+      "title": "救世主无杖施法竟只是为了防大蒜味？",
+      "publishDate": "2026-11-17",
+      "file": "ch03.json"
+    },
+    {
+      "id": "ch04",
+      "order": 4,
+      "title": "斯莱特林装修指南",
+      "publishDate": "2026-11-18",
+      "file": "ch04.json"
+    },
+    {
+      "id": "ch05",
+      "order": 5,
+      "title": "我随口一提，你们怎就去把老鼠端了？",
+      "publishDate": "2026-11-18",
+      "file": "ch05.json"
+    },
+    {
+      "id": "ch06",
+      "order": 6,
+      "title": "钞能力与精神抚慰金",
+      "publishDate": "2026-11-19",
+      "file": "ch06.json"
+    },
+    {
+      "id": "ch07",
+      "order": 7,
+      "title": "救世主的复活节时间管理危机",
+      "publishDate": "2026-11-20",
+      "file": "ch07.json"
+    },
+    {
+      "id": "ch08",
+      "order": 8,
+      "title": "西里斯：进斯莱特林一定是遗传了我的反叛基因",
+      "publishDate": "2026-11-21",
+      "file": "ch08.json"
+    },
+    {
+      "id": "ch09",
+      "order": 9,
+      "title": "从鬼屋到星空宴会厅只需一枚戒指",
+      "publishDate": "2026-11-22",
+      "file": "ch09.json"
+    },
+    {
+      "id": "ch10",
+      "order": 10,
+      "title": "课堂摸鱼最高境界",
+      "publishDate": "2026-11-23",
+      "file": "ch10.json"
+    },
+    {
+      "id": "ch11",
+      "order": 11,
+      "title": "双面间谍老底在纯血圈居然是公开八卦？",
+      "publishDate": "2026-11-24",
+      "file": "ch11.json"
+    },
+    {
+      "id": "ch12",
+      "order": 12,
+      "title": "食死徒残党在蛇院眼里是一群性格扭曲的讨厌鬼",
+      "publishDate": "2026-11-25",
+      "file": "ch12.json"
+    },
+    {
+      "id": "ch13",
+      "order": 13,
+      "title": "来自特拉弗斯学长的圣诞大礼",
+      "publishDate": "2026-11-26",
+      "file": "ch13.json"
+    },
+    {
+      "id": "ch14",
+      "order": 14,
+      "title": "如果世界知道了你是容器",
+      "publishDate": "2026-11-27",
+      "file": "ch14.json"
+    },
+    {
+      "id": "ch15",
+      "order": 15,
+      "title": "教父的大脑封闭术特训：没有对比就没有伤害",
+      "publishDate": "2026-11-28",
+      "file": "ch15.json"
+    },
+    {
+      "id": "ch16",
+      "order": 16,
+      "title": "台上演戏台下扫雷",
+      "publishDate": "2026-11-29",
+      "file": "ch16.json"
+    },
+    {
+      "id": "ch17",
+      "order": 17,
+      "title": "当邓不利多开始跟诅咒卡BUG",
+      "publishDate": "2026-11-30",
+      "file": "ch17.json"
+    },
+    {
+      "id": "ch18",
+      "order": 18,
+      "title": "一场鸡飞狗跳的午睡",
+      "publishDate": "2026-12-01",
+      "file": "ch18.json"
+    },
+    {
+      "id": "ch19",
+      "order": 19,
+      "title": "深海冷灰中歸家的弟弟",
+      "publishDate": "2026-12-02",
+      "file": "ch19.json"
+    },
+    {
+      "id": "ch20",
+      "order": 20,
+      "title": "邓布利多偶尔也会看走眼",
+      "publishDate": "2026-12-03",
+      "file": "ch20.json"
+    },
+    {
+      "id": "ch21",
+      "order": 21,
+      "title": "当纯血家主开始操盘舆论",
+      "publishDate": "2026-12-04",
+      "file": "ch21.json"
+    },
+    {
+      "id": "ch22",
+      "order": 22,
+      "title": "教父的棋局",
+      "publishDate": "2026-12-05",
+      "file": "ch22.json"
+    },
+    {
+      "id": "ch23",
+      "order": 23,
+      "title": "斯内普院长的周期震荡",
+      "publishDate": "2026-12-06",
+      "file": "ch23.json"
+    },
+    {
+      "id": "ch24",
+      "order": 24,
+      "title": "温柔的邻家妈妈纳西莎",
+      "publishDate": "2026-12-07",
+      "file": "ch24.json"
+    },
+    {
+      "id": "ch25",
+      "order": 25,
+      "title": "圣芒戈可不是开善堂的",
+      "publishDate": "2026-12-08",
+      "file": "ch25.json"
+    },
+    {
+      "id": "ch26",
+      "order": 26,
+      "title": "黑魔印记的合法漂白术",
+      "publishDate": "2026-12-09",
+      "file": "ch26.json"
+    },
+    {
+      "id": "ch27",
+      "order": 27,
+      "title": "暑假清帐",
+      "publishDate": "2026-12-10",
+      "file": "ch27.json"
+    },
+    {
+      "id": "ch28",
+      "order": 28,
+      "title": "把校内互助做成了家族业务拓展",
+      "publishDate": "2026-12-11",
+      "file": "ch28.json"
+    },
+    {
+      "id": "ch29",
+      "order": 29,
+      "title": "把比赛安排成一条龙服务",
+      "publishDate": "2026-12-12",
+      "file": "ch29.json"
+    },
+    {
+      "id": "ch30",
+      "order": 30,
+      "title": "空壳的体面",
+      "publishDate": "2026-12-13",
+      "file": "ch30.json"
+    },
+    {
+      "id": "ch31",
+      "order": 31,
+      "title": "反正都要下黑湖了何不带点伴手礼",
+      "publishDate": "2026-12-14",
+      "file": "ch31.json"
+    },
+    {
+      "id": "ch32",
+      "order": 32,
+      "title": "尾声：残阳沉入黑海",
+      "publishDate": "2026-12-15",
+      "file": "ch32.json"
+    }
+  ]
+}
