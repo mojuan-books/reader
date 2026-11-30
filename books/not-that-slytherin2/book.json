@@ -241,11 +241,6 @@
   ],
   "dividers": [
     {
-      "before": "ch01",
-      "kind": "part",
-      "title": "測試用"
-    },
-    {
       "before": "ch04",
       "kind": "label",
       "title": "第一年"
