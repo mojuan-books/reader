@@ -246,6 +246,11 @@
       "title": "第一年"
     },
     {
+      "before": "ch05",
+      "kind": "part",
+      "title": "第二部"
+    },
+    {
       "before": "ch07",
       "kind": "label",
       "title": "二年級"
