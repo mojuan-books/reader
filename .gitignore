@@ -1,3 +1,6 @@
 # 本機專用，不推送到 GitHub
 pull.bat
 push.bat
+# 本機專用：啟動／停止閱讀站的腳本
+start-server.bat
+stop-server.bat
