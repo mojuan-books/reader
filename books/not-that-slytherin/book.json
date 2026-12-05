@@ -236,6 +236,13 @@
       "title": "尾声：残阳沉入黑海",
       "publishDate": "2026-12-15",
       "file": "ch32.json"
+    },
+    {
+      "id": "ch33",
+      "order": 33,
+      "title": "番外：未曾涂改",
+      "publishDate": "2026-12-16",
+      "file": "ch33.json"
     }
   ]
 }
