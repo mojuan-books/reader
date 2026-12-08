@@ -243,6 +243,13 @@
       "title": "番外1：走不進核心的野心",
       "publishDate": "2026-12-16",
       "file": "ch33.json"
+    },
+    {
+      "id": "ch34",
+      "order": 34,
+      "title": "番外2：未曾涂改",
+      "publishDate": "2026-12-17",
+      "file": "ch34.json"
     }
   ]
 }
