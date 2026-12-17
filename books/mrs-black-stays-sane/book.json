@@ -49,5 +49,12 @@
       "publishDate": "2026-12-21",
       "file": "ch05.json"
     }
+  ],
+  "dividers": [
+    {
+      "before": "ch01",
+      "kind": "label",
+      "title": "星辰初落"
+    }
   ]
 }
