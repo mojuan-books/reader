@@ -17,9 +17,37 @@
     {
       "id": "ch01",
       "order": 1,
-      "title": "1新的一生",
+      "title": "新的一生",
       "publishDate": "2026-12-17",
       "file": "ch01.json"
+    },
+    {
+      "id": "ch02",
+      "order": 2,
+      "title": "家族聚会",
+      "publishDate": "2026-12-18",
+      "file": "ch02.json"
+    },
+    {
+      "id": "ch03",
+      "order": 3,
+      "title": "无根之恨",
+      "publishDate": "2026-12-19",
+      "file": "ch03.json"
+    },
+    {
+      "id": "ch04",
+      "order": 4,
+      "title": "可爱狗娃",
+      "publishDate": "2026-12-20",
+      "file": "ch04.json"
+    },
+    {
+      "id": "ch05",
+      "order": 5,
+      "title": "初尝造物",
+      "publishDate": "2026-12-21",
+      "file": "ch05.json"
     }
   ]
 }
