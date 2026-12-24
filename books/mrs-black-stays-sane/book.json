@@ -88,6 +88,11 @@
   "dividers": [
     {
       "before": "ch01",
+      "kind": "part",
+      "title": "Ⅰ：黄昏之前"
+    },
+    {
+      "before": "ch01",
       "kind": "label",
       "title": "星辰初落"
     },
