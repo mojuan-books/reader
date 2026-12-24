@@ -90,6 +90,11 @@
       "before": "ch01",
       "kind": "label",
       "title": "星辰初落"
+    },
+    {
+      "before": "ch05",
+      "kind": "part",
+      "title": "測試"
     }
   ]
 }
