@@ -83,6 +83,76 @@
       "title": "法语老师",
       "publishDate": "2026-12-26",
       "file": "ch10.json"
+    },
+    {
+      "id": "ch11",
+      "order": 11,
+      "title": "儿童沙龙",
+      "publishDate": "2026-12-27",
+      "file": "ch11.json"
+    },
+    {
+      "id": "ch12",
+      "order": 12,
+      "title": "群聚原因",
+      "publishDate": "2026-12-28",
+      "file": "ch12.json"
+    },
+    {
+      "id": "ch13",
+      "order": 13,
+      "title": "零用钱",
+      "publishDate": "2026-12-29",
+      "file": "ch13.json"
+    },
+    {
+      "id": "ch14",
+      "order": 14,
+      "title": "给父亲礼物",
+      "publishDate": "2026-12-30",
+      "file": "ch14.json"
+    },
+    {
+      "id": "ch15",
+      "order": 15,
+      "title": "怕生",
+      "publishDate": "2026-12-31",
+      "file": "ch15.json"
+    },
+    {
+      "id": "ch16",
+      "order": 16,
+      "title": "古宅大探索",
+      "publishDate": "2027-01-01",
+      "file": "ch16.json"
+    },
+    {
+      "id": "ch17",
+      "order": 17,
+      "title": "秘密书库",
+      "publishDate": "2027-01-02",
+      "file": "ch17.json"
+    },
+    {
+      "id": "ch18",
+      "order": 18,
+      "title": "哑炮除名",
+      "publishDate": "2027-01-03",
+      "file": "ch18.json"
+    },
+    {
+      "id": "ch19",
+      "order": 19,
+      "title": "寻找魔力",
+      "publishDate": "2027-01-04",
+      "file": "ch19.json"
+    },
+    {
+      "id": "ch20",
+      "order": 20,
+      "title": "哑炮与否",
+      "publishDate": "2027-01-05",
+      "file": "ch20.json"
     }
   ],
   "dividers": [
