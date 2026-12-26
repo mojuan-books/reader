@@ -5,8 +5,8 @@
 
 :root {
   /* 正文：簡繁齊全的宋體優先；標題另用 display */
-  --font-display: "ZCOOL XiaoWei", "Noto Serif SC", "Noto Serif TC", "Source Han Serif SC", "Source Han Serif TC", "Songti SC", "Songti TC", "SimSun", serif;
-  --font-body: "Noto Serif SC", "Noto Serif TC", "Source Han Serif SC", "Source Han Serif TC", "Songti SC", "Songti TC", "SimSun", "STSong", serif;
+  --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", "STSong", serif;
+  --font-body: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", "STSong", serif;
   --radius: 10px;
   --shadow-soft: 0 12px 40px rgba(20, 14, 10, 0.12);
   --transition: 0.22s ease;
@@ -227,6 +227,13 @@ body {
   color: var(--accent);
   border-color: var(--line);
   outline: none;
+}
+
+/* 頂列：世界觀設定集入口（lore/） */
+.lore-entry {
+  line-height: normal; /* 與旁邊的 button 同高 */
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .icon-btn {
@@ -645,6 +652,10 @@ body {
   box-shadow: var(--shadow-soft);
   transition: background var(--transition), border-color var(--transition);
 }
+/* 只有一部時撐滿寬度，與上下方的作品卡／簡介對齊，不會偏左 */
+.part-card:only-child {
+  flex: 1 1 100%;
+}
 .part-card:hover,
 .part-card:focus-visible {
   background: var(--accent-glow);
@@ -753,6 +764,9 @@ body {
   justify-content: center;
   gap: 0.5rem;
 }
+.parts-dots[hidden] {
+  display: none;
+}
 .parts-dot {
   width: 0.55rem;
   height: 0.55rem;
@@ -858,15 +872,51 @@ body {
   letter-spacing: 0.12em;
   color: var(--accent);
 }
-/* 卷標（book.json 的 dividers，kind = label）：插在某一章前面的標題列 */
+/* 卷標（book.json 的 dividers，kind = label）：可收合／展開的卷標題列 */
+.toc-group {
+  margin: 0.75rem 0 0;
+}
+.toc-group:first-child {
+  margin-top: 0;
+}
 .toc-label {
-  margin: 1.1rem 0 0;
-  padding: 0.35rem 0 0.35rem 0.25rem;
+  position: relative;
+  padding: 0.5rem 2rem;
   border-bottom: 1px solid var(--line);
+  text-align: center;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 1.05em;
   letter-spacing: 0.1em;
-  color: var(--ink-soft);
+  line-height: 1.4;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.toc-label::-webkit-details-marker {
+  display: none;
+}
+.toc-label::after {
+  content: "▾";
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.85em;
+  transition: transform var(--transition);
+}
+.toc-group:not([open]) > .toc-label::after {
+  transform: translateY(-50%) rotate(-90deg);
+}
+.toc-label:hover {
+  color: var(--accent);
+}
+.toc-group-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.55rem;
 }
 .toc-item-date {
   display: block;

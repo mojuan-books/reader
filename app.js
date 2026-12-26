@@ -240,9 +240,14 @@
     return currentBook && Array.isArray(currentBook.dividers) ? currentBook.dividers : [];
   }
 
+  /** 是否設定了分部（只要有任一 kind:"part" 標記，就算只有第一部也顯示分部名稱） */
+  function hasExplicitParts() {
+    return dividersOf().some((d) => d && d.kind === "part");
+  }
+
   /** 全書的分部（依全部章節順序，不看發布日）→ { parts: [{ short, name, title, cover }], partOf: { chapterId: index } } */
   function partLayout() {
-    // 部號依位置自動編號（第一部、第二部…）；標記的 title 是可選的「部名」，顯示成「第二部 部名」
+    // 部號依位置自動編號（第一部、第二部…）只在沒填部名時當備案；標記的 title 是可選的「部名」，有填就只顯示部名
     const starts = new Set();
     dividersOf().forEach((d) => {
       if (d && d.kind === "part" && d.before) starts.add(d.before);
@@ -266,7 +271,7 @@
         parts.push({
           short,
           name,
-          title: name ? `${short} ${name}` : short,
+          title: name || short,
           cover: coverAt[ch.id] || (parts.length === 0 ? bookCoverFile() : ""),
         });
       }
@@ -281,7 +286,7 @@
    */
   function buildToc(list) {
     const { parts, partOf } = partLayout();
-    const showParts = new Set(list.map((ch) => partOf[ch.id])).size >= 2;
+    const showParts = hasExplicitParts() || new Set(list.map((ch) => partOf[ch.id])).size >= 2;
     const labelsBefore = {};
     dividersOf().forEach((d) => {
       if (d && d.kind === "label" && d.before && d.title) {
@@ -301,8 +306,9 @@
       (labelsBefore[ch.id] || []).forEach((d) =>
         items.push({ type: "label", title: d.title, part: p })
       );
-      n += 1;
-      items.push({ type: "chapter", ch, n, part: p });
+      const customLabel = hasText(ch.label) ? ch.label.trim() : "";
+      if (!customLabel) n += 1;
+      items.push({ type: "chapter", ch, n, label: customLabel || `第 ${n} 章`, part: p });
     });
     return items;
   }
@@ -337,15 +343,14 @@
     return cards.find((c) => c.index === idx) || cards[0];
   }
 
-  /** 閱讀頁標題列：「第二部 · 第 1 章」或「第 1 章」（可見的部不到兩個時不顯示部名） */
+  /** 閱讀頁標題列：「部名 · 第 1 章」或「第 1 章」（沒有分部標記時不顯示部名） */
   function chapterLabelText(id) {
     const items = buildToc(visibleChapters());
     const item = items.find((it) => it.type === "chapter" && it.ch.id === id);
     if (!item) return "";
-    const n = `第 ${item.n} 章`;
     return items.some((it) => it.type === "part")
-      ? `${partLayout().parts[item.part].short} · ${n}`
-      : n;
+      ? `${partLayout().parts[item.part].title} · ${item.label}`
+      : item.label;
   }
 
   function findChapter(id) {
@@ -644,13 +649,13 @@
     els.tocPageTitle.textContent = title;
     document.title = `${title} · ${CATALOG.siteTitle || "墨卷"}`;
 
-    // 兩部以上：封面改放到各分部卡片上，書名上方不再放圖
-    const multiPart = visibleParts().length >= 2;
+    // 有分部時（含只有第一部但有設分部標記）：封面改放到各分部卡片上，書名上方不再放圖
+    const showPartCards = visibleParts().length >= 2 || (hasExplicitParts() && visibleParts().length >= 1);
     applyCoverImage(
       els.homeCover,
       els.homeCoverWrap,
       currentBookId,
-      multiPart ? "" : bookCoverFile(),
+      showPartCards ? "" : bookCoverFile(),
       title
     );
 
@@ -697,13 +702,14 @@
 
   function renderPartCards() {
     const cards = visibleParts();
-    const multi = cards.length >= 2;
-    els.homeParts.hidden = !multi;
-    els.btnGoToc.hidden = multi; // 兩部以上：從分部卡片進入各自的目錄
+    const show = cards.length >= 2 || (hasExplicitParts() && cards.length >= 1);
+    els.homeParts.hidden = !show;
+    els.btnGoToc.hidden = show; // 有分部卡片時：從分部卡片進入各自的目錄
     els.partsTrack.innerHTML = "";
     els.partsDots.innerHTML = "";
+    els.partsDots.hidden = cards.length < 2;
     els.partsTrack.scrollLeft = 0;
-    if (!multi) return;
+    if (!show) return;
 
     cards.forEach((part, k) => {
       const card = document.createElement("button");
@@ -723,13 +729,7 @@
         `${currentBook.title || currentBookId} ${part.title}`
       );
       const titleEl = card.querySelector(".part-card-title");
-      titleEl.textContent = part.short;
-      if (part.name) {
-        const nameEl = document.createElement("span");
-        nameEl.className = "part-card-name";
-        nameEl.textContent = part.name;
-        titleEl.appendChild(nameEl);
-      }
+      titleEl.textContent = part.title;
       card.querySelector(".part-card-count").textContent = `共 ${part.chapters.length} 章`;
       card.querySelector(".part-card-first").textContent =
         `第 1 章 · ${part.chapters[0].title}`;
@@ -792,10 +792,13 @@
   function renderToc(requestedPart) {
     const visible = visibleChapters();
     const cards = visibleParts();
-    // 兩個以上可見的部：每一部各有自己的目錄（不共通）
-    const pick = cards.length >= 2 ? pickPart(cards, requestedPart) : null;
+    // 有分部時（含只有第一部但有設分部標記）：目錄標題顯示該部名稱
+    const pick =
+      cards.length >= 2 || (hasExplicitParts() && cards.length >= 1)
+        ? pickPart(cards, requestedPart)
+        : null;
 
-    els.tocPageKicker.textContent = pick ? `章節目錄 · ${pick.title}` : "章節目錄";
+    els.tocPageKicker.textContent = pick ? `${pick.title} · 章節目錄` : "章節目錄";
     els.tocMeta.textContent = `共 ${pick ? pick.chapters.length : visible.length} 章`;
     els.tocList.innerHTML = "";
 
@@ -810,17 +813,27 @@
     let items = buildToc(visible);
     if (pick) items = items.filter((it) => it.type !== "part" && it.part === pick.index);
 
+    let currentGroupBody = null;
     items.forEach((it) => {
       if (it.type === "part") {
+        currentGroupBody = null;
         const head = document.createElement("h2");
         head.className = "toc-part";
         head.textContent = it.title;
         els.tocList.appendChild(head);
       } else if (it.type === "label") {
-        const label = document.createElement("div");
-        label.className = "toc-label";
-        label.textContent = it.title;
-        els.tocList.appendChild(label);
+        const group = document.createElement("details");
+        group.className = "toc-group";
+        group.open = true;
+        const summary = document.createElement("summary");
+        summary.className = "toc-label";
+        summary.textContent = it.title;
+        const body = document.createElement("div");
+        body.className = "toc-group-body";
+        group.appendChild(summary);
+        group.appendChild(body);
+        els.tocList.appendChild(group);
+        currentGroupBody = body;
       } else {
         const ch = it.ch;
         const btn = document.createElement("button");
@@ -828,11 +841,11 @@
         btn.className =
           "toc-item" + (ch.id === currentChapterId ? " is-active" : "");
         btn.innerHTML =
-          `<span class="toc-item-index">第 ${it.n} 章</span>` +
+          `<span class="toc-item-index">${escapeHtml(it.label)}</span>` +
           '<span class="toc-item-title"></span>';
         btn.querySelector(".toc-item-title").textContent = ch.title;
         btn.addEventListener("click", () => setHash("read", currentBookId, ch.id));
-        els.tocList.appendChild(btn);
+        (currentGroupBody || els.tocList).appendChild(btn);
       }
     });
   }

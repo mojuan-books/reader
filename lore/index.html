@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="巫师界底层逻辑档案馆：同人设定集，持续扩充中" />
+  <meta name="theme-color" content="#0f1714" />
+  <title>巫师界底层逻辑档案馆</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="lore.css" />
+</head>
+<body>
+  <a class="skip-link" href="#library">跳到设定库</a>
+
+  <header class="hero">
+    <a class="back-link" href="../">← 返回书库</a>
+    <div class="hero-frame">
+      <h1>巫师界<wbr />底层逻辑<wbr />档案馆</h1>
+      <p class="hero-sub">同人设定集｜持续扩充中</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#library">浏览设定库</a>
+        <a class="btn" id="link-contents" href="#">前往正文总目录</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="library" aria-labelledby="library-heading">
+      <h2 class="section-title" id="library-heading">设定库</h2>
+
+      <div class="controls">
+        <label class="search">
+          <span>搜寻</span>
+          <input type="search" id="search" placeholder="标题或条目内容" autocomplete="off" />
+        </label>
+        <div class="filter" role="group" aria-label="分类筛选">
+          <span class="filter-name">分类</span>
+          <div class="chips" id="filter-category"></div>
+        </div>
+      </div>
+
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section id="details-section" aria-labelledby="details-heading" hidden>
+      <h2 class="section-title" id="details-heading">详细设定</h2>
+      <div id="details"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">同人创作 · 仅供展示阅读</footer>
+
+  <script src="modules.js"></script>
+  <script src="lore.js"></script>
+  <script data-goatcounter="https://mojuan-books.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
